@@ -40,11 +40,14 @@ bias retains uncertainty. The LLM interprets it; no code enforces a veto.
 ## Quick start
 
 ```bash
-cp .env.example .env      # set BAYLEAF_API_KEY (and optionally ELEVENLABS_API_KEY)
+cp .env.example .env      # set BAYLEAF_API_KEY and SLIM_SHARED_SECRET (and optionally ELEVENLABS_API_KEY)
 uv sync
 uv run sumer up           # SLIM node + 5 advisor agents + web chamber
 # open http://localhost:8000
 ```
+
+`SLIM_SHARED_SECRET` has no default and must be at least 32 characters. Generate one with
+`python3 -c "import secrets; print(secrets.token_hex(32))"`.
 
 No Docker needed: the SLIM data-plane node runs inside Python via `slim-bindings`.
 See [DEMO.md](DEMO.md) for the live demo script.
@@ -293,6 +296,8 @@ scripts/           fake_chamber.py (UI preview), rehearse.py (live rehearsal),
                    devpost_stats.py and devpost_thumbnail.cjs (Devpost images),
                    check_city_ui.cjs (browser smoke check)
 tests/             unit tests
+oasf/              OASF agent records (JSON) for the five default advisors, for AGNTCY directory tooling
+devpost-shots/     Devpost submission screenshots (docs/ holds the README and Devpost images)
 ```
 
 ## City map

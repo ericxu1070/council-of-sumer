@@ -20,7 +20,7 @@ import uuid
 
 from sumer.advisors import ADVISOR_IDS, ADVISORS, Advisor, advisors_for
 from sumer.agent import decide
-from sumer.config import settings
+from sumer.config import require_slim_secret, settings
 from sumer.observability import initialize, span
 from sumer.protocol import Ballot, Brief, Delivery, endpoint
 
@@ -30,7 +30,7 @@ NAMESPACE = "sumer/council"
 
 def _env() -> None:
     # The SDK reads the shared secret from the environment when serving.
-    os.environ.setdefault("SLIM_SHARED_SECRET", settings.slim_secret)
+    os.environ.setdefault("SLIM_SHARED_SECRET", require_slim_secret())
 
 
 def agent_name(advisor_id: str) -> str:

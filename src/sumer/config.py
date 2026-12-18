@@ -36,9 +36,8 @@ class Settings:
     transport: str = os.getenv("TRANSPORT", "slim")
     slim_host: str = os.getenv("SLIM_HOST", "127.0.0.1")
     slim_port: int = int(os.getenv("SLIM_PORT", "46357"))
-    slim_secret: str = os.getenv(
-        "SLIM_SHARED_SECRET", "council-of-sumer-dev-secret-change-me-0123456789"
-    )
+    # No default: read through require_slim_secret() where the SLIM transport needs it.
+    slim_secret: str = os.getenv("SLIM_SHARED_SECRET", "")
 
     # Deliberation
     max_rounds: int = int(os.getenv("MAX_ROUNDS", "5"))
@@ -59,5 +58,19 @@ class Settings:
 
 
 settings = Settings()
+
+MIN_SLIM_SECRET_LEN = 32
+
+
+def require_slim_secret() -> str:
+    """Return SLIM_SHARED_SECRET, or fail with a clear error if unset or too short."""
+    secret = settings.slim_secret
+    if len(secret) < MIN_SLIM_SECRET_LEN:
+        raise RuntimeError(
+            f"SLIM_SHARED_SECRET must be set to at least {MIN_SLIM_SECRET_LEN} characters "
+            "(see .env.example). Generate one with: "
+            "python3 -c \"import secrets; print(secrets.token_hex(32))\""
+        )
+    return secret
 CACHE_DIR = ROOT / ".cache"
 RESULTS_DIR = ROOT / "results"

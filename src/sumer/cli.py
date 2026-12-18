@@ -12,13 +12,13 @@ import sys
 import time
 
 from sumer.advisors import ADVISOR_IDS
-from sumer.config import settings
+from sumer.config import require_slim_secret, settings
 
 
 def _up(args) -> None:
     """Start the SLIM node, one process per default advisor, and the web chamber."""
     py = [sys.executable, "-m", "sumer.cli"]
-    env = {**os.environ, "SLIM_SHARED_SECRET": settings.slim_secret}
+    env = {**os.environ, "SLIM_SHARED_SECRET": require_slim_secret()}
     procs = []
     if os.getenv("SUMER_OBSERVE", "true").lower() != "false":
         from sumer.collector import command
